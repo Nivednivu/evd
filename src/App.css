@@ -1,0 +1,355 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  background: linear-gradient(135deg, #ffe6ee 0%, #fff0f7 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+}
+
+.app-container {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+}
+
+.content-wrapper {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 30px;
+  padding: 30px 20px;
+  text-align: center;
+  max-width: 500px;
+  width: 100%;
+  box-shadow: 0 20px 40px rgba(255, 105, 180, 0.2);
+  border: 1px solid rgba(255, 182, 193, 0.4);
+  position: relative;
+  z-index: 10;
+  margin: 15px;
+  animation: fadeIn 0.5s ease-out;
+}
+
+.heart-icon {
+  font-size: clamp(3rem, 15vw, 5rem);
+  color: #ff4d8d;
+  margin: 5px 0 15px;
+  animation: heartbeat 1.5s infinite;
+  filter: drop-shadow(0 0 15px rgba(255, 77, 141, 0.5));
+}
+
+.title {
+  font-size: clamp(1.8rem, 8vw, 2.8rem);
+  color: #ff4d8d;
+  margin-bottom: 15px;
+  font-weight: 800;
+  line-height: 1.2;
+  background: linear-gradient(45deg, #ff4d8d, #ff1493);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  padding: 0 10px;
+  word-break: break-word;
+}
+
+.question {
+  font-size: clamp(1.2rem, 5vw, 1.8rem);
+  color: #ff66a3;
+  margin: 20px 0 25px;
+  line-height: 1.4;
+  padding: 0 15px;
+  font-weight: 500;
+}
+
+.buttons-container {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin: 25px 0 15px;
+  position: relative;
+  min-height: 140px;
+  width: 100%;
+  align-items: center;
+}
+
+.yes-button {
+  background: linear-gradient(45deg, #ff4d8d, #ff1493);
+  color: white;
+  border: none;
+  padding: 16px 30px;
+  font-size: 1.3rem;
+  border-radius: 50px;
+  cursor: pointer;
+  font-weight: 700;
+  box-shadow: 0 10px 25px rgba(255, 77, 141, 0.4);
+  width: 100%;
+  max-width: 280px;
+  transition: all 0.3s ease;
+  letter-spacing: 1px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.yes-button:active {
+  transform: scale(0.95);
+  box-shadow: 0 5px 15px rgba(255, 77, 141, 0.5);
+}
+
+.no-button {
+  background: white;
+  color: #666;
+  border: 2px solid #ffb6c1;
+  padding: 16px 30px;
+  font-size: 1.3rem;
+  border-radius: 50px;
+  cursor: pointer;
+  font-weight: 700;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 280px;
+  transition: all 0.3s ease;
+  letter-spacing: 1px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.no-button:active {
+  transform: scale(0.95);
+  background: #fff0f7;
+}
+
+/* Desktop styles */
+@media (min-width: 769px) {
+  .buttons-container {
+    flex-direction: row;
+    justify-content: center;
+    min-height: 80px;
+    gap: 25px;
+  }
+
+  .yes-button {
+    width: auto;
+    min-width: 200px;
+    max-width: none;
+  }
+
+  .no-button {
+    width: auto;
+    min-width: 200px;
+    max-width: none;
+    position: absolute;
+    transition: left 0.2s ease, top 0.2s ease;
+  }
+
+  .yes-button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 15px 30px rgba(255, 77, 141, 0.5);
+  }
+}
+
+.instruction {
+  color: #ff85a2;
+  font-size: 0.95rem;
+  margin-top: 20px;
+  font-style: italic;
+  padding: 0 15px;
+  animation: pulse 2s infinite;
+}
+
+/* Meme section styles */
+.meme-container {
+  animation: fadeIn 0.8s ease-out;
+}
+
+.meme-text {
+  font-size: clamp(1.5rem, 7vw, 2.2rem);
+  color: #ff4d8d;
+  margin: 15px 0 20px;
+  font-weight: 700;
+}
+
+.image-wrapper {
+  width: 100%;
+  max-width: 400px;
+  margin: 20px auto;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 15px 35px rgba(255, 77, 141, 0.3);
+  border: 4px solid white;
+}
+
+.meme-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.meme-image:hover {
+  transform: scale(1.02);
+}
+
+.celebration-text {
+  font-size: clamp(1.1rem, 4vw, 1.4rem);
+  color: #ff66a3;
+  margin: 15px 0 8px;
+  font-weight: 600;
+  padding: 0 10px;
+}
+
+.sub-text {
+  font-size: clamp(1rem, 3.5vw, 1.2rem);
+  color: #ff85a2;
+  font-style: italic;
+  margin-top: 8px;
+  padding: 0 15px;
+}
+
+/* Floating hearts */
+.floating-heart {
+  position: absolute;
+  color: #ff4d8d;
+  pointer-events: none;
+  z-index: 1;
+  will-change: transform;
+  user-select: none;
+}
+
+/* Animations */
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.1); }
+  50% { transform: scale(1); }
+  75% { transform: scale(1.1); }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-20px) rotate(10deg);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.8; }
+  50% { opacity: 1; }
+}
+
+/* Mobile-specific optimizations */
+@media (max-width: 480px) {
+  .content-wrapper {
+    padding: 25px 15px;
+    margin: 10px;
+    border-radius: 25px;
+  }
+
+  .buttons-container {
+    gap: 12px;
+    min-height: 130px;
+  }
+
+  .yes-button, .no-button {
+    padding: 14px 20px;
+    font-size: 1.2rem;
+  }
+
+  .heart-icon {
+    margin: 0 0 10px;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(5deg); }
+  }
+}
+
+/* Very small screens */
+@media (max-width: 360px) {
+  .content-wrapper {
+    padding: 20px 12px;
+  }
+
+  .title {
+    font-size: 1.6rem;
+  }
+
+  .question {
+    font-size: 1.1rem;
+    margin: 15px 0 20px;
+  }
+
+  .yes-button, .no-button {
+    padding: 12px 16px;
+    font-size: 1.1rem;
+    max-width: 240px;
+  }
+}
+
+/* Landscape mode */
+@media (max-height: 600px) and (orientation: landscape) {
+  .content-wrapper {
+    padding: 15px;
+  }
+
+  .heart-icon {
+    font-size: 2.5rem;
+    margin: 0;
+  }
+
+  .title {
+    margin-bottom: 5px;
+  }
+
+  .question {
+    margin: 10px 0;
+  }
+
+  .buttons-container {
+    min-height: 100px;
+    margin: 10px 0;
+  }
+}
+
+/* Prevent scrolling */
+body {
+  overflow: hidden;
+  position: fixed;
+  width: 100%;
+  height: 100%;
+}
+
+/* Smooth transitions */
+* {
+  transition: all 0.3s ease;
+}
+
+/* Improve touch targets */
+button {
+  min-height: 48px;
+  min-width: 48px;
+  touch-action: manipulation;
+}
